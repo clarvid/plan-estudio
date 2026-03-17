@@ -1,0 +1,91 @@
+:root{--bg:#f7f9fc;--card:#ffffff;--accent:#d9534f;--text:#1f2937}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);margin:0;overflow:hidden}
+.site-header{background:linear-gradient(90deg,rgba(217,83,79,.12),transparent);padding:18px 12px;text-align:center}
+.site-header h1{margin:.2rem 0;font-size:1.2rem}
+.subtitle{margin:0;color:#6b7280}
+.container{max-width:1200px;margin:0 auto;padding:12px;height:calc(100vh - 108px)}
+.container{position:relative}
+.grid{height:100%;display:grid;gap:12px}
+
+/* Layout: try to fit 14 cards on one screen using rows x columns */
+@media (min-width:1000px){
+	.grid{grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(2,1fr)}
+}
+@media (min-width:700px) and (max-width:999px){
+	.grid{grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr)}
+}
+@media (min-width:420px) and (max-width:699px){
+	.grid{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr)}
+}
+@media (max-width:419px){
+	.grid{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(7,1fr)}
+}
+
+.card{background:var(--card);border-radius:8px;box-shadow:0 1px 3px rgba(16,24,40,.06);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center}
+.card h2{color:var(--accent);margin:0;font-size:0.95rem}
+
+/* hide card title when hovering the card (so details take focus) */
+.card h2{transition:opacity .15s ease,transform .15s ease}
+.card:hover h2{opacity:0;transform:translateY(-6px)}
+
+/* Completed card styling (all checklist items done) */
+.card.completed{background:var(--accent);color:#fff;transition:background .15s ease,color .15s ease}
+.card.completed h2{color:#fff}
+.card.completed .mini-progress-bar{background:rgba(255,255,255,0.95)}
+
+/* details hidden, reveal on hover */
+.details{position:absolute;left:8px;top:50%;width:84%;max-width:420px;padding:0;background:transparent;border-radius:6px;opacity:0;transform:translateY(-50%);transition:opacity .15s ease,transform .15s ease;pointer-events:none}
+.card:hover .details{opacity:1;pointer-events:auto}
+.details ul{margin:0;padding:0;color:#374151;list-style:none}
+.details ul li{display:block;padding:8px 10px;margin:6px 0;border-radius:10px;color:#13303b;font-size:0.82rem;line-height:1.2;overflow-wrap:break-word;hyphens:auto;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease}
+
+/* Pastel color variants for list items (friendly tones) */
+.details ul li:nth-child(4n+1){background:#FFF6F6;color:#5a2b2b}
+.details ul li:nth-child(4n+2){background:#F6FFFA;color:#1a5a49}
+.details ul li:nth-child(4n+3){background:#FFFBF2;color:#5a471f}
+.details ul li:nth-child(4n+4){background:#F2F7FF;color:#163659}
+
+/* Subtle inner highlight and small outer shadow */
+.details ul li{box-shadow:inset 0 1px 0 rgba(255,255,255,0.7),0 2px 6px rgba(2,6,23,0.03)}
+.details ul li:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+
+.site-footer{text-align:center;padding:12px;color:#6b7280;font-size:.9rem}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:60}
+.modal.open{display:flex}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.modal-panel{position:relative;background:#fff;width:min(720px,94%);max-height:86vh;border-radius:10px;box-shadow:0 12px 40px rgba(2,6,23,.4);overflow:auto;z-index:61}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #eef2f7}
+.modal-header h3{margin:0;font-size:1.05rem}
+#modal-close{background:transparent;border:0;font-size:1.1rem;cursor:pointer}
+.modal-body{padding:14px}
+
+.progress-wrap{height:10px;background:#eef2f6;border-radius:999px;overflow:hidden;margin-bottom:12px}
+.progress-bar{height:100%;background:var(--accent);width:0%;transition:width .18s ease}
+
+/* Mini progress inside each card */
+.mini-progress{height:8px;background:#eef2f6;border-radius:999px;overflow:hidden;margin-top:8px}
+.mini-progress-bar{height:100%;background:var(--accent);width:0%;transition:width .18s ease}
+
+/* Global progress at bottom of main container */
+.global-progress{display:none}
+.global-progress-bar{display:none}
+.global-progress-text{display:none}
+
+.checklist{list-style:none;margin:0;padding:0;width:100%}
+.checklist li{padding:8px 6px;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:flex-start;width:100%}
+.checklist li label{display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .12s ease;padding:8px 12px;border-radius:6px;background:transparent;width:100%;text-align:left}
+.checklist li:hover label{background:#f4fbff;box-shadow:0 6px 18px rgba(2,6,23,.04);transform:none}
+.checklist input[type="checkbox"]{width:18px;height:18px;flex:0 0 auto;margin-right:12px;accent-color:#ff8b8b}
+.checklist .txt{display:block;text-align:left;flex:1}
+.checklist li.done .txt{text-decoration:none;color:inherit;opacity:1}
+.checklist li.done label{background:#ffd6d6;color:#7a1a1a}
+
+@media (max-width:420px){
+	.site-header h1{font-size:1rem}
+	.card h2{font-size:.85rem}
+	.details{font-size:.85rem}
+}
